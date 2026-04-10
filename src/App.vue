@@ -26,6 +26,9 @@ const scale = [
 
 function selectAnswer(value) {
   answers[currentIndex.value] = value;
+  if (currentIndex.value < questions.length - 1) {
+    currentIndex.value += 1;
+  }
 }
 
 function nextQuestion() {
