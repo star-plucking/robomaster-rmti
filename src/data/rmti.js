@@ -19,9 +19,9 @@ export const questions = [
   { id: 5, trait: "resource", prompt: "我看一场 RM 时，会不自觉盯着资源链、机制点、兑换效率，而不只是看谁在对枪。" },
   { id: 6, trait: "support", prompt: "如果我做的东西能让全队都舒服很多，就算镜头不在我这，我也会觉得很值。" },
   { id: 7, trait: "stability", prompt: "面对两个方案时，我往往更愿意选那个实战里大概率不会突然抽风的。" },
-  { id: 8, trait: "spectacle", prompt: "只要一个构型足够离谱、足够好看、足够有节目效果，我会天然多看它两眼。" },
+  { id: 8, trait: "spectacle", reverse: true, prompt: "一个构型就算再帅，只要维护地狱、调试地狱，我通常都会立刻冷静下来。" },
   { id: 9, trait: "meta", prompt: "在我眼里，规则组、裁判系统、论坛、镖群这些东西，本来就是比赛的一部分。" },
-  { id: 10, trait: "chaos", prompt: "如果一个设计能把对面打懵、把解说喊起来、把群里刷屏，我会觉得这本身就很成功。" },
+  { id: 10, trait: "chaos", reverse: true, prompt: "如果一个设计最大的优点只是能制造名场面和高血压，我通常不会把它当成真正成功。" },
   { id: 11, trait: "assault", prompt: "真让我选一个位置，我更想做那个在关键时刻站出来背锅也改局的人。" },
   { id: 12, trait: "mobility", prompt: "别人觉得地形麻烦的时候，我经常会觉得这恰好是构型开始说话的时候。" },
   { id: 13, trait: "precision", prompt: "我会对吊射、偷角度、远程打点、关键命中这种低频高收益操作特别上头。" },
@@ -32,14 +32,14 @@ export const questions = [
   { id: 18, trait: "spectacle", prompt: "夸张机构、轮腿、大饼、离谱飞镖、神秘哨兵，这些东西对我来说有种天然吸引力。" },
   { id: 19, trait: "meta", prompt: "我聊 RoboMaster 时，经常会自然聊到规则更新、社区风向、传承文档和赛季生态，而不只是车本身。" },
   { id: 20, trait: "chaos", prompt: "只要一个东西能制造名场面、信息差或者经典高血压，我通常不会觉得它完全失败。" },
-  { id: 21, trait: "meta", prompt: "对我来说，一个赛季真正开始，往往不是看见车，而是看见规则 PDF、群聊解读和大家集体破防。" },
+  { id: 21, trait: "meta", reverse: true, prompt: "对我来说，一个赛季真正开始还是得看车和实战，规则讨论本身通常没那么让我兴奋。" },
   { id: 22, trait: "support", prompt: "如果我做的是那种没人会专门夸、但少了就全队都难受的东西，我也能接受，甚至会有点享受。" },
   { id: 23, trait: "stability", prompt: "我会对“这玩意去年也这么炸过一次”这类历史问题特别警惕，不太信玄学复活。" },
   { id: 24, trait: "chaos", prompt: "有些方案虽然看着像事故源，但只要它真能在关键时刻制造奇效，我会认真考虑保留它。" },
   { id: 25, trait: "meta", prompt: "我会认真看传承文档、论坛帖子、群聊口口相传的老梗，因为我知道里面往往藏着真东西。" },
   { id: 26, trait: "resource", prompt: "比起把一台车做到极致，我有时更关心整支队伍的资源和时间到底能不能支撑这个版本。" },
   { id: 27, trait: "automation", prompt: "我很容易对哨兵、雷达、自动导航、自主决策这种方向产生天然尊敬，哪怕我知道它们最容易闹鬼。" },
-  { id: 28, trait: "meta", prompt: "如果一个人只聊车、不聊规则、不聊判罚、不聊传承，我通常会觉得他还没完全进入 RM 的世界。" },
+  { id: 28, trait: "meta", reverse: true, prompt: "一个人就算主要聊车、聊结构、聊实战，不太聊规则和社区，我也不会觉得他不懂 RM。" },
 ];
 
 const baseTraits = {
@@ -50,7 +50,7 @@ const baseTraits = {
   aerial: { assault: 70, mobility: 96, precision: 70, automation: 28, resource: 14, support: 54, stability: 30, spectacle: 88, meta: 10, chaos: 72 },
   dart: { assault: 74, mobility: 8, precision: 96, automation: 42, resource: 12, support: 24, stability: 42, spectacle: 78, meta: 14, chaos: 60 },
   radar: { assault: 18, mobility: 6, precision: 66, automation: 72, resource: 20, support: 94, stability: 76, spectacle: 24, meta: 56, chaos: 22 },
-  hidden: { assault: 8, mobility: 0, precision: 44, automation: 28, resource: 34, support: 48, stability: 62, spectacle: 54, meta: 98, chaos: 68 },
+  hidden: { assault: 8, mobility: 0, precision: 44, automation: 32, resource: 34, support: 50, stability: 60, spectacle: 40, meta: 84, chaos: 40 },
 };
 
 function mix(baseKey, overrides) {
@@ -225,6 +225,7 @@ export const types = [
     strengths: ["拥有史诗级的梗图潜力", "能让全队立刻重视安全设计", "永远不会被忘记"],
     risks: ["除了节目效果几乎没有别的好处", "高血压指数拉满", "一旦触发就是全队噩梦"],
     motto: "它确实会自动瞄准，只是没说瞄谁。",
+    specialPenalty: 14,
     traits: mix("sentry", { automation: 84, stability: 8, spectacle: 96, chaos: 100, meta: 28 }),
   },
   {
@@ -329,6 +330,7 @@ export const types = [
     strengths: ["名场面制造能力无敌", "能让所有人瞬间重视安全性", "永远具备故事传播力"],
     risks: ["除了教育意义几乎没有收益", "对队伍士气打击极大", "可能直接改变比赛流程"],
     motto: "它飞过，只是没按原计划落下。",
+    specialPenalty: 14,
     traits: mix("aerial", { stability: 4, spectacle: 100, meta: 32, chaos: 100 }),
   },
   {
@@ -381,6 +383,7 @@ export const types = [
     strengths: ["教育意义巨大", "梗图和队史传播价值极高", "能逼大家正视工程闭环"],
     risks: ["实战价值接近于零", "情绪打击和赛场尴尬很重", "前期投入可能完全无法兑现"],
     motto: "别问，问就是还差最后一个小问题。",
+    specialPenalty: 14,
     traits: mix("dart", { stability: 0, spectacle: 92, meta: 36, chaos: 96 }),
   },
   {
@@ -446,7 +449,7 @@ export const types = [
     strengths: ["影响范围极广", "能从根本上改变生态", "天然站在更上游的位置"],
     risks: ["极易成为情绪投射目标", "一句改动就可能引发大面积高血压", "很难让所有人都满意"],
     motto: "别急，下一版规则还会再说。",
-    traits: mix("hidden", { stability: 54, spectacle: 46, meta: 100, chaos: 78 }),
+    traits: mix("hidden", { support: 30, stability: 50, spectacle: 34, meta: 100, chaos: 68 }),
   },
   {
     code: "JUDG-X",
@@ -459,7 +462,7 @@ export const types = [
     strengths: ["拥有最终解释权般的气场", "定义了比赛何为有效", "存在感来自底层规则本身"],
     risks: ["一旦出问题全场都会炸", "容易承受超额情绪", "大家只有出事时才会深刻想起你"],
     motto: "你的体感不算，判定才算。",
-    traits: mix("hidden", { stability: 88, meta: 96, spectacle: 24, chaos: 52 }),
+    traits: mix("hidden", { support: 16, stability: 100, spectacle: 8, meta: 94, chaos: 18 }),
   },
   {
     code: "BASE-X",
@@ -472,7 +475,7 @@ export const types = [
     strengths: ["战略意义绝对明确", "天然具备中心地位", "自带终局感"],
     risks: ["日常存在感不如过程角色", "只有被打时才会被高频讨论", "很容易被当成背景板"],
     motto: "别打情绪价值，打我才算数。",
-    traits: mix("hidden", { stability: 92, support: 30, spectacle: 18, meta: 88, chaos: 10 }),
+    traits: mix("hidden", { precision: 30, support: 18, stability: 98, spectacle: 0, meta: 72, chaos: 0 }),
   },
   {
     code: "POST-X",
@@ -485,7 +488,7 @@ export const types = [
     strengths: ["阶段意义强", "战略价值高于表面存在感", "很适合承载地图机制叙事"],
     risks: ["容易被非 RM 圈外人低估", "价值往往体现在更长的时间尺度", "高光不总是属于自己"],
     motto: "我不显眼，不代表我不关键。",
-    traits: mix("hidden", { stability: 80, support: 44, meta: 90, chaos: 18 }),
+    traits: mix("hidden", { resource: 48, support: 52, stability: 84, spectacle: 10, meta: 86, chaos: 12 }),
   },
   {
     code: "FORM-X",
@@ -498,7 +501,7 @@ export const types = [
     strengths: ["传承和扩散价值高", "能推动整个生态进步", "非常适合积累长期影响力"],
     risks: ["反馈周期长", "贡献容易被稀释", "很难立刻看到‘我改变了什么’"],
     motto: "你现在觉得普通的帖子，明年可能就是别人救命的文档。",
-    traits: mix("hidden", { support: 70, stability: 84, meta: 94, spectacle: 14, chaos: 12 }),
+    traits: mix("hidden", { resource: 40, support: 88, stability: 92, spectacle: 6, meta: 92, chaos: 8 }),
   },
   {
     code: "CHAT-X",
@@ -511,7 +514,7 @@ export const types = [
     strengths: ["信息流动快", "梗和经验传播效率高", "活跃度和烟火气都很强"],
     risks: ["噪声多，情绪也多", "信息质量参差不齐", "很容易把人带进深夜高强度讨论"],
     motto: "这不是八卦，这是民间情报系统。",
-    traits: mix("hidden", { support: 62, spectacle: 76, meta: 96, chaos: 88 }),
+    traits: mix("hidden", { support: 72, stability: 30, spectacle: 88, meta: 90, chaos: 96 }),
   },
   {
     code: "GLIT-X",
@@ -524,7 +527,7 @@ export const types = [
     strengths: ["极强的边界探索能力", "往往能快速形成版本影响", "天然带有解题快感"],
     risks: ["极易引发争议", "稳定性和可持续性都不确定", "经常活在补丁的射程里"],
     motto: "既然没写不能，那我先试试。",
-    traits: mix("hidden", { precision: 72, meta: 100, spectacle: 82, chaos: 96 }),
+    traits: mix("hidden", { precision: 82, support: 22, stability: 20, spectacle: 82, meta: 100, chaos: 100 }),
   },
   {
     code: "DECK-X",
@@ -537,7 +540,7 @@ export const types = [
     strengths: ["表达与叙事能力强", "擅长在早期统一想象力", "能迅速点燃团队热情"],
     risks: ["落地兑现压力极大", "很容易被现实教做人", "如果收不了尾会显得格外扎眼"],
     motto: "方案是完整的，现实是另外收费的。",
-    traits: mix("hidden", { spectacle: 98, meta: 82, stability: 18, chaos: 74 }),
+    traits: mix("hidden", { support: 38, stability: 14, spectacle: 100, meta: 82, chaos: 74 }),
   },
   {
     code: "DOCU-X",
@@ -550,7 +553,7 @@ export const types = [
     strengths: ["交接和复盘价值极高", "长期托底能力强", "能显著降低组织性失忆"],
     risks: ["容易被拖到最后才补", "短期回报感不强", "常常在没人维护时失效"],
     motto: "今天嫌麻烦的记录，明天可能就是救命索引。",
-    traits: mix("hidden", { support: 82, stability: 90, meta: 92, spectacle: 8, chaos: 6 }),
+    traits: mix("hidden", { resource: 44, support: 96, stability: 96, spectacle: 0, meta: 88, chaos: 0 }),
   },
   {
     code: "GODS-X",
@@ -563,7 +566,7 @@ export const types = [
     strengths: ["一旦可用就有超强托底意义", "极具圈内共鸣感", "梗和敬畏感并存"],
     risks: ["知识断层极其危险", "任何改动都像在拆雷", "靠玄学维持的系统总有代价"],
     motto: "别问原理，先给它上香。",
-    traits: mix("hidden", { automation: 56, stability: 26, meta: 90, spectacle: 80, chaos: 90 }),
+    traits: mix("hidden", { automation: 76, support: 20, stability: 18, spectacle: 70, meta: 86, chaos: 94 }),
   },
 ];
 
@@ -575,7 +578,8 @@ export function scoreProfile(answers) {
   questions.forEach((question, index) => {
     const answer = answers[index];
     if (typeof answer === "number") {
-      bucket[question.trait].push(answer);
+      const normalized = question.reverse ? 6 - answer : answer;
+      bucket[question.trait].push(normalized);
     }
   });
 
@@ -600,7 +604,14 @@ export function rankTypes(profile) {
 
       return {
         ...type,
-        score: Math.max(0, Math.round(100 - distance / Object.keys(traitLabels).length)),
+        score: Math.max(
+          0,
+          Math.round(
+            100 -
+              distance / Object.keys(traitLabels).length -
+              (type.specialPenalty ?? 0),
+          ),
+        ),
       };
     })
     .sort((left, right) => right.score - left.score);
