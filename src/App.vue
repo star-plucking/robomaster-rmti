@@ -1,6 +1,12 @@
 <script setup>
 import { computed, reactive, ref } from "vue";
-import { questions, rankTypes, scoreProfile, traitLabels } from "./data/rmti";
+import {
+  questions,
+  rankTendencyTags,
+  rankTypes,
+  scoreProfile,
+  traitLabels,
+} from "./data/rmti";
 
 const answers = reactive(Array(questions.length).fill(null));
 const currentIndex = ref(0);
@@ -11,6 +17,8 @@ const profile = computed(() => scoreProfile(answers));
 const rankedResults = computed(() => rankTypes(profile.value));
 const result = computed(() => rankedResults.value[0]);
 const alternatives = computed(() => rankedResults.value.slice(1, 4));
+const tendencyResults = computed(() => rankTendencyTags(profile.value));
+const tendencyTag = computed(() => tendencyResults.value[0]);
 const progress = computed(() => {
   const done = answers.filter((answer) => typeof answer === "number").length;
   return Math.round((done / questions.length) * 100);
@@ -71,7 +79,7 @@ const currentQuestion = computed(() => questions[currentIndex.value]);
       <div class="hero-note">
         <p>测试机制</p>
         <ul>
-          <li>28 道题，5 级量表作答</li>
+          <li>32 道题，5 级量表作答</li>
           <li>按 10 个 RM 气质维度建模</li>
           <li>结果会给出主类型和 3 个相近类型</li>
         </ul>
@@ -182,6 +190,17 @@ const currentQuestion = computed(() => questions[currentIndex.value]);
       </article>
 
       <aside class="side-panel">
+        <section class="alt-card">
+          <p class="card-kicker">副标签</p>
+          <div class="tag-code">{{ tendencyTag.code }}</div>
+          <h3>{{ tendencyTag.name }}</h3>
+          <p class="tag-summary">{{ tendencyTag.summary }}</p>
+          <p class="tag-description">{{ tendencyTag.description }}</p>
+          <div class="chip-row">
+            <span class="chip">倾向值 {{ tendencyTag.score }}%</span>
+          </div>
+        </section>
+
         <section class="traits-card">
           <p class="card-kicker">你的 RM 气质画像</p>
           <div v-for="(label, key) in traitLabels" :key="key" class="trait-row">

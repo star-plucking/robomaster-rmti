@@ -15,7 +15,7 @@ export const questions = [
   { id: 1, trait: "assault", prompt: "看比赛时，我最容易共鸣的不是运营拉扯，而是有人突然站出来把局面硬改了。" },
   { id: 2, trait: "mobility", prompt: "一张图如果有飞坡、台阶、隧道、起伏路，我第一反应通常是“这里能不能整点骚的路子”。" },
   { id: 3, trait: "precision", prompt: "比起持续磨血，我更迷恋那种抓住一个窗口、一个角度、一下直接打穿的感觉。" },
-  { id: 4, trait: "automation", prompt: "只要队里有人说“这个得靠手感”，我心里通常会立刻冒出“能不能算法解决”。" },
+  { id: 4, trait: "automation", reverse: true, prompt: "就算有算法方案，我很多时候还是更信训练量、手感和人当场打出来的东西。" },
   { id: 5, trait: "resource", prompt: "我看一场 RM 时，会不自觉盯着资源链、机制点、兑换效率，而不只是看谁在对枪。" },
   { id: 6, trait: "support", prompt: "如果我做的东西能让全队都舒服很多，就算镜头不在我这，我也会觉得很值。" },
   { id: 7, trait: "stability", prompt: "面对两个方案时，我往往更愿意选那个实战里大概率不会突然抽风的。" },
@@ -23,33 +23,37 @@ export const questions = [
   { id: 9, trait: "meta", prompt: "在我眼里，规则组、裁判系统、论坛、镖群这些东西，本来就是比赛的一部分。" },
   { id: 10, trait: "chaos", reverse: true, prompt: "如果一个设计最大的优点只是能制造名场面和高血压，我通常不会把它当成真正成功。" },
   { id: 11, trait: "assault", prompt: "真让我选一个位置，我更想做那个在关键时刻站出来背锅也改局的人。" },
-  { id: 12, trait: "mobility", prompt: "别人觉得地形麻烦的时候，我经常会觉得这恰好是构型开始说话的时候。" },
+  { id: 12, trait: "mobility", reverse: true, prompt: "比起奇怪地形和骚路线，我更喜欢一台车在常规路线里稳定、直接、持续地干活。" },
   { id: 13, trait: "precision", prompt: "我会对吊射、偷角度、远程打点、关键命中这种低频高收益操作特别上头。" },
   { id: 14, trait: "automation", prompt: "比起让人反复练到肌肉记忆，我更想先想办法让系统自己会走、会看、会打。" },
   { id: 15, trait: "resource", prompt: "看到队伍只顾正面火拼、不管工程、不管机制时，我会有一种替他们难受的感觉。" },
   { id: 16, trait: "support", prompt: "我并不排斥当‘全队离不开但平时不显眼’的那个角色，甚至会觉得这很 RM。" },
   { id: 17, trait: "stability", prompt: "我对“先稳定跑完，再谈上限”这句话的认可度通常比队里大多数人都高。" },
   { id: 18, trait: "spectacle", prompt: "夸张机构、轮腿、大饼、离谱飞镖、神秘哨兵，这些东西对我来说有种天然吸引力。" },
-  { id: 19, trait: "meta", prompt: "我聊 RoboMaster 时，经常会自然聊到规则更新、社区风向、传承文档和赛季生态，而不只是车本身。" },
+  { id: 19, trait: "meta", reverse: true, prompt: "我更愿意聊一台车怎么打、怎么修、怎么练，而不是先聊规则生态和社区风向。" },
   { id: 20, trait: "chaos", prompt: "只要一个东西能制造名场面、信息差或者经典高血压，我通常不会觉得它完全失败。" },
   { id: 21, trait: "meta", reverse: true, prompt: "对我来说，一个赛季真正开始还是得看车和实战，规则讨论本身通常没那么让我兴奋。" },
   { id: 22, trait: "support", prompt: "如果我做的是那种没人会专门夸、但少了就全队都难受的东西，我也能接受，甚至会有点享受。" },
   { id: 23, trait: "stability", prompt: "我会对“这玩意去年也这么炸过一次”这类历史问题特别警惕，不太信玄学复活。" },
-  { id: 24, trait: "chaos", prompt: "有些方案虽然看着像事故源，但只要它真能在关键时刻制造奇效，我会认真考虑保留它。" },
+  { id: 24, trait: "chaos", reverse: true, prompt: "有些方案就算偶尔能整出奇效，只要太像事故源，我通常还是会想尽快砍掉。" },
   { id: 25, trait: "meta", prompt: "我会认真看传承文档、论坛帖子、群聊口口相传的老梗，因为我知道里面往往藏着真东西。" },
   { id: 26, trait: "resource", prompt: "比起把一台车做到极致，我有时更关心整支队伍的资源和时间到底能不能支撑这个版本。" },
-  { id: 27, trait: "automation", prompt: "我很容易对哨兵、雷达、自动导航、自主决策这种方向产生天然尊敬，哪怕我知道它们最容易闹鬼。" },
+  { id: 27, trait: "automation", reverse: true, prompt: "哨兵、雷达、自主决策这些方向就算很帅，我也不一定会天然觉得它们比传统有人系统更高级。" },
   { id: 28, trait: "meta", reverse: true, prompt: "一个人就算主要聊车、聊结构、聊实战，不太聊规则和社区，我也不会觉得他不懂 RM。" },
+  { id: 29, trait: "resource", prompt: "我会觉得一个队伍真正的强度，不只在正面火力，也在工程、补给、兑换和整套流程有没有闭环。" },
+  { id: 30, trait: "precision", prompt: "我很能接受平时存在感不高，但只要给我几次关键出手机会，就必须把价值打满。" },
+  { id: 31, trait: "assault", prompt: "如果必须有人顶着压力在正面把事情做完，我通常不太想把这个活完全交给别人。" },
+  { id: 32, trait: "stability", prompt: "我会欣赏那种不花哨但能稳定训练、稳定维护、稳定上场的标准主力。" },
 ];
 
 const baseTraits = {
-  hero: { assault: 92, mobility: 55, precision: 78, automation: 18, resource: 16, support: 14, stability: 45, spectacle: 82, meta: 10, chaos: 58 },
-  infantry: { assault: 78, mobility: 74, precision: 58, automation: 20, resource: 24, support: 28, stability: 56, spectacle: 52, meta: 8, chaos: 54 },
-  sentry: { assault: 62, mobility: 38, precision: 68, automation: 94, resource: 12, support: 54, stability: 60, spectacle: 56, meta: 12, chaos: 48 },
-  engineer: { assault: 12, mobility: 52, precision: 34, automation: 46, resource: 96, support: 72, stability: 74, spectacle: 46, meta: 16, chaos: 26 },
-  aerial: { assault: 70, mobility: 96, precision: 70, automation: 28, resource: 14, support: 54, stability: 30, spectacle: 88, meta: 10, chaos: 72 },
-  dart: { assault: 74, mobility: 8, precision: 96, automation: 42, resource: 12, support: 24, stability: 42, spectacle: 78, meta: 14, chaos: 60 },
-  radar: { assault: 18, mobility: 6, precision: 66, automation: 72, resource: 20, support: 94, stability: 76, spectacle: 24, meta: 56, chaos: 22 },
+  hero: { assault: 96, mobility: 44, precision: 74, automation: 12, resource: 10, support: 10, stability: 50, spectacle: 72, meta: 4, chaos: 36 },
+  infantry: { assault: 84, mobility: 70, precision: 52, automation: 14, resource: 18, support: 24, stability: 68, spectacle: 42, meta: 4, chaos: 34 },
+  sentry: { assault: 48, mobility: 30, precision: 66, automation: 86, resource: 10, support: 42, stability: 54, spectacle: 44, meta: 8, chaos: 34 },
+  engineer: { assault: 10, mobility: 48, precision: 30, automation: 34, resource: 100, support: 82, stability: 84, spectacle: 30, meta: 10, chaos: 12 },
+  aerial: { assault: 62, mobility: 90, precision: 70, automation: 20, resource: 10, support: 46, stability: 26, spectacle: 84, meta: 8, chaos: 60 },
+  dart: { assault: 82, mobility: 4, precision: 100, automation: 32, resource: 8, support: 14, stability: 52, spectacle: 58, meta: 8, chaos: 34 },
+  radar: { assault: 10, mobility: 2, precision: 68, automation: 70, resource: 16, support: 96, stability: 82, spectacle: 14, meta: 42, chaos: 12 },
   hidden: { assault: 8, mobility: 0, precision: 44, automation: 32, resource: 34, support: 50, stability: 60, spectacle: 40, meta: 84, chaos: 40 },
 };
 
@@ -215,6 +219,19 @@ export const types = [
     traits: mix("sentry", { mobility: 82, automation: 96, spectacle: 86, stability: 28, chaos: 76 }),
   },
   {
+    code: "TUNL-S",
+    family: "Sentry",
+    familyLabel: "哨兵系",
+    name: "大饼哨兵",
+    subtitle: "我不一定跑得最快，但我能从你没想到的地方出现。",
+    description:
+      "你是哨兵系里的阴间路线派。你不满足于哨兵只是巡游、守点或者上台阶，而是会认真思考尺寸、低矮形态、特殊通道和场地图纸里的缝隙能不能变成自动化优势。你身上有一种很典型的 RM 气质：明知道这个东西看起来不像正常答案，但只要它能从奇怪地方冒出来制造压力，你就会觉得它值得认真讨论。相比轮腿哨兵的正面机动压迫，你更像是把哨兵做成了一个自动化地形漏洞。",
+    strengths: ["能利用特殊通道和低矮形态", "自动化奇袭感强", "辨识度和心理压力都很高"],
+    risks: ["非常吃规则、尺寸和场地条件", "路线一旦被针对收益会明显下降", "稳定性和维护难度都不低"],
+    motto: "你以为这是障碍，我以为这是入口。",
+    traits: mix("sentry", { mobility: 78, precision: 72, automation: 90, stability: 24, spectacle: 92, chaos: 86 }),
+  },
+  {
     code: "REBL-S",
     family: "Sentry",
     familyLabel: "哨兵系",
@@ -225,7 +242,6 @@ export const types = [
     strengths: ["拥有史诗级的梗图潜力", "能让全队立刻重视安全设计", "永远不会被忘记"],
     risks: ["除了节目效果几乎没有别的好处", "高血压指数拉满", "一旦触发就是全队噩梦"],
     motto: "它确实会自动瞄准，只是没说瞄谁。",
-    specialPenalty: 14,
     traits: mix("sentry", { automation: 84, stability: 8, spectacle: 96, chaos: 100, meta: 28 }),
   },
   {
@@ -330,7 +346,6 @@ export const types = [
     strengths: ["名场面制造能力无敌", "能让所有人瞬间重视安全性", "永远具备故事传播力"],
     risks: ["除了教育意义几乎没有收益", "对队伍士气打击极大", "可能直接改变比赛流程"],
     motto: "它飞过，只是没按原计划落下。",
-    specialPenalty: 14,
     traits: mix("aerial", { stability: 4, spectacle: 100, meta: 32, chaos: 100 }),
   },
   {
@@ -383,7 +398,6 @@ export const types = [
     strengths: ["教育意义巨大", "梗图和队史传播价值极高", "能逼大家正视工程闭环"],
     risks: ["实战价值接近于零", "情绪打击和赛场尴尬很重", "前期投入可能完全无法兑现"],
     motto: "别问，问就是还差最后一个小问题。",
-    specialPenalty: 14,
     traits: mix("dart", { stability: 0, spectacle: 92, meta: 36, chaos: 96 }),
   },
   {
@@ -570,6 +584,57 @@ export const types = [
   },
 ];
 
+export const tendencyTags = [
+  {
+    code: "REBL-S",
+    name: "反贼哨兵倾向",
+    summary: "你身上有一点“自动化一旦闹鬼，先打自己人”的经典 RM 恐怖气质。",
+    description:
+      "这不是说你真的是事故源，而是说你对高自动化、高风险、高节目效果的系统天然有吸引力，也容易对那种‘明知道会闹鬼但还是想做’的方向上头。你很适合当项目里的黑色幽默提供者，也很适合提醒大家什么叫安全边界。",
+    traits: { automation: 92, stability: 6, spectacle: 96, chaos: 100, meta: 24 },
+  },
+  {
+    code: "CRSH-A",
+    name: "坠落无人机倾向",
+    summary: "你不是保守派，你更像那种会把浪漫和风险一起开满的人。",
+    description:
+      "你对高机动、高压迫、高存在感方案的偏爱会明显高于平均值。好消息是你很容易做出名场面，坏消息是名场面并不保证总是正面的。这个标签说明你身上有很浓的‘要飞就飞个大的’气质。",
+    traits: { mobility: 86, stability: 2, spectacle: 100, chaos: 96, assault: 58 },
+  },
+  {
+    code: "DUDD-D",
+    name: "打不出来飞镖倾向",
+    summary: "你很可能会爱上那种差一点点就能封神，但也特别容易差最后一点的路线。",
+    description:
+      "这个标签对应的是典型的 RM 式未竟之志。你会对高难、高梦幻、高技术叙事的方案天然上头，也比较容易容忍漫长开发周期和不确定性。它不代表你做不出来，只代表你特别容易走到‘理论上已经成了，现场还差一点’那条路上。",
+    traits: { precision: 82, stability: 4, spectacle: 90, chaos: 90, meta: 34 },
+  },
+  {
+    code: "RULE-X",
+    name: "规则脑倾向",
+    summary: "你看 RM 时，脑子里不只有车，还有规则、生态和版本走向。",
+    description:
+      "你很容易从规则文本、判定边界、赛季导向和生态变化的角度看问题。很多人是在做车，你则经常在想‘这个赛季到底想让大家做什么’。这个标签意味着你已经很习惯站到更上游的位置看比赛。",
+    traits: { meta: 100, stability: 56, support: 26, chaos: 62, spectacle: 24 },
+  },
+  {
+    code: "DOCU-X",
+    name: "传承脑倾向",
+    summary: "你天然会关心文档、经验沉淀和“这事明年怎么办”。",
+    description:
+      "你很懂组织记忆的价值，也更能体会一份好文档、一次好交接、一个清晰记录能救多少人。这个标签说明你不只是在玩当前赛季，你会本能地去想队伍下一届还能不能少踩几个坑。",
+    traits: { meta: 84, support: 96, stability: 96, resource: 42, chaos: 0 },
+  },
+  {
+    code: "CHAT-X",
+    name: "群聊幽灵倾向",
+    summary: "你对 RM 的理解里天然带着群聊、梗图、口口相传和半夜情报流。",
+    description:
+      "你不一定是最爱发言的人，但你八成会被那种民间流动的信息、梗和空气深深影响。你很适合活在一个有大量口耳相传、半夜高强度讨论和梗图二创的生态里。这个标签本质上说明你很懂 RM 圈是怎么活着的。",
+    traits: { meta: 94, support: 70, spectacle: 78, chaos: 84, stability: 28 },
+  },
+];
+
 export function scoreProfile(answers) {
   const bucket = Object.fromEntries(
     Object.keys(traitLabels).map((key) => [key, []]),
@@ -608,10 +673,25 @@ export function rankTypes(profile) {
           0,
           Math.round(
             100 -
-              distance / Object.keys(traitLabels).length -
-              (type.specialPenalty ?? 0),
+              distance / Object.keys(traitLabels).length,
           ),
         ),
+      };
+    })
+    .sort((left, right) => right.score - left.score);
+}
+
+export function rankTendencyTags(profile) {
+  return tendencyTags
+    .map((tag) => {
+      const keys = Object.keys(tag.traits);
+      const distance = keys.reduce((sum, trait) => {
+        return sum + Math.abs(profile[trait] - tag.traits[trait]);
+      }, 0);
+
+      return {
+        ...tag,
+        score: Math.max(0, Math.round(100 - distance / keys.length)),
       };
     })
     .sort((left, right) => right.score - left.score);

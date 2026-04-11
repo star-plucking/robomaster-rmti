@@ -312,6 +312,18 @@ h2 {
   background: rgba(202, 90, 26, 0.12);
 }
 
+.tag-code {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-deep);
+  background: rgba(202, 90, 26, 0.1);
+}
+
 .result-subtitle {
   font-size: 1.08rem;
   color: var(--accent-deep);
@@ -320,6 +332,14 @@ h2 {
 .result-description {
   color: var(--muted);
   font-size: 1.02rem;
+}
+
+.tag-summary {
+  color: var(--accent-deep);
+}
+
+.tag-description {
+  color: var(--muted);
 }
 
 .chip-row {
